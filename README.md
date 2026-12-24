@@ -71,6 +71,32 @@ const decryptedBytes = await unpackSealedPack(cloudSafePack, [deviceShare, recov
 const decryptedText = new TextDecoder().decode(decryptedBytes);
 ```
 
+#### Documents with attachments
+
+`sealPrivateDocumentBundle` seals a JSON document plus the manifest (SHA-256, type and storage key) of its attachments. The attachments themselves are not included: encrypt and store them separately.
+
+```ts
+import {
+  sealPrivateDocumentBundle,
+  unsealPrivateDocumentBundle,
+} from '@swal/vault/evidenceBundle';
+
+const sealed = await sealPrivateDocumentBundle({
+  appId: 'my-app',
+  instanceId: 'inst-01',
+  entityType: 'lease_contract',
+  entityId: 'lease-01',
+  document: { unit: 'A-1' },
+  attachments: [],
+});
+
+// Only sealed.cloudSafePack and sealed.cloudShare may leave the device.
+const bundle = await unsealPrivateDocumentBundle(sealed.cloudSafePack, [
+  sealed.deviceShare,
+  sealed.recoveryShare,
+]);
+```
+
 ### 2. Cloud Storage Boundary (R2 & CloudShareStore)
 
 ```ts

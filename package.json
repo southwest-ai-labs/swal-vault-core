@@ -1,6 +1,6 @@
 {
   "name": "@swal/vault",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "SWAL Vault Core: browser-safe end-to-end encryption for local-first apps (AES-256-GCM AEAD, Shamir 2-of-3 key shares, Ed25519-signed sealed packs, optional R2 cloud share). WebCrypto only.",
   "type": "module",
   "exports": {
@@ -23,6 +23,14 @@
     "./sealedPack.js": {
       "types": "./dist/sealedPack.d.ts",
       "import": "./dist/sealedPack.js"
+    },
+    "./evidenceBundle": {
+      "types": "./dist/evidenceBundle.d.ts",
+      "import": "./dist/evidenceBundle.js"
+    },
+    "./evidenceBundle.js": {
+      "types": "./dist/evidenceBundle.d.ts",
+      "import": "./dist/evidenceBundle.js"
     },
     "./r2Client": {
       "types": "./dist/r2Client.d.ts",
@@ -60,7 +68,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iberi22/swal-vault-core.git"
+    "url": "git+https://github.com/southwest-ai-labs/swal-vault-core.git"
   },
   "files": [
     "dist",
