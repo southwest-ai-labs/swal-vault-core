@@ -87,6 +87,19 @@ export async function sealPrivateDocumentBundle<TDocument>(
 	};
 }
 
+function isBundleEnvelope(value: unknown): boolean {
+	if (typeof value !== "object" || value === null) return false;
+	const bundle = value as Record<string, unknown>;
+	return (
+		bundle.schemaVersion === "swal-evidence-bundle/1.0" &&
+		["appId", "instanceId", "entityType", "entityId", "createdAt"].every(
+			(key) => typeof bundle[key] === "string",
+		) &&
+		bundle.document !== undefined &&
+		Array.isArray(bundle.attachments)
+	);
+}
+
 /**
  * Unseals a cloud-safe evidence bundle using any 2 of the 3 Shamir shares
  * and verifies AEAD integrity before returning the typed document bundle.
@@ -101,7 +114,7 @@ export async function unsealPrivateDocumentBundle<TDocument>(
 	const decrypted = await unpackSealedPack(cloudSafePack, shares);
 	const text = new TextDecoder().decode(decrypted);
 	const bundle = JSON.parse(text) as PrivateDocumentBundle<TDocument>;
-	if (bundle?.schemaVersion !== "swal-evidence-bundle/1.0") {
+	if (!isBundleEnvelope(bundle)) {
 		throw new Error("The sealed pack is not a swal-evidence-bundle/1.0.");
 	}
 	return bundle;

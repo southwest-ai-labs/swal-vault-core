@@ -80,15 +80,18 @@ describe("@swal/vault evidenceBundle", () => {
 	});
 
 	it("rejects a valid pack that is not an evidence bundle", async () => {
-		const pack = await createSealedPack(
-			new TextEncoder().encode('{"hello":1}'),
-			packMetadataForEntity("note", "n1", "nido", "p1"),
-		);
-		await expect(
-			unsealPrivateDocumentBundle(packWithoutShares(pack), [
-				pack.shares[0],
-				pack.shares[1],
-			]),
-		).rejects.toThrow("swal-evidence-bundle/1.0");
+		const incomplete = '{"schemaVersion":"swal-evidence-bundle/1.0"}';
+		for (const body of ['{"hello":1}', "null", incomplete]) {
+			const pack = await createSealedPack(
+				new TextEncoder().encode(body),
+				packMetadataForEntity("note", "n1", "nido", "p1"),
+			);
+			await expect(
+				unsealPrivateDocumentBundle(packWithoutShares(pack), [
+					pack.shares[0],
+					pack.shares[1],
+				]),
+			).rejects.toThrow("swal-evidence-bundle/1.0");
+		}
 	});
 });
